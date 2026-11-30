@@ -1,0 +1,43 @@
+---
+layout: research-home
+permalink: /photography/disneyland-la/3d/photo-2/
+title: "Disneyland LA — 3D Photo 2"
+---
+
+<style>
+  .photo3d-back { display: inline-block; margin-bottom: 16px; font-size: 13px; }
+  .photo3d-date { display: block; margin-top: 8px; color: #60717a; font-size: 14px; }
+</style>
+<link rel="stylesheet" href="{{ '/assets/css/disneyland-3d.css' | relative_url }}">
+<style>
+  .photo3d-other { display: inline-block; margin-left: 16px; margin-bottom: 16px; font-size: 13px; }
+  #photo3d-viewer.photo3d-portrait { max-width: min(430px, 46vh); max-width: min(430px, 46svh); }
+  .photo3d-portrait #photo3d-stage { aspect-ratio: 2 / 3; }
+  .photo3d-portrait #photo3d-poster { object-fit: contain; }
+  @media (hover: hover) and (pointer: fine) {
+    .photo3d-portrait #photo3d-canvas-host canvas { cursor: default; }
+  }
+</style>
+
+<div class="page-title">
+  <a class="photo3d-back" href="{{ '/photography/disneyland-la/' | relative_url }}">← Disneyland LA</a>
+  <a class="photo3d-other" href="{{ '/photography/disneyland-la/3d/' | relative_url }}">Cover photo in 3D</a>
+  <h1>Disneyland LA in 3D</h1>
+  <span class="photo3d-date">Photo 2 · <time datetime="2026-02">Feb 2026</time></span>
+</div>
+<section id="photo3d-viewer" class="content-section photo3d-portrait" aria-label="Disneyland LA 3D photograph 2: a visitor with a Minnie Mouse plush toy" data-auto-open data-follow-mouse data-scene-url="{{ '/assets/3d/disneyland/photo-2/scene.spz' | relative_url }}" data-camera-url="{{ '/assets/3d/disneyland/photo-2/camera.json' | relative_url }}">
+  <figure class="photo3d-figure">
+    <div id="photo3d-stage">
+      <img id="photo3d-poster" src="{{ '/assets/images/Disneyland/DSC03262-under-4mb.jpg' | relative_url }}" alt="A visitor holding a Minnie Mouse plush toy in a Disneyland shop" width="4672" height="7008" fetchpriority="high">
+      <div id="photo3d-canvas-host"></div>
+      <button id="photo3d-load" type="button" aria-controls="photo3d-canvas-host">View in 3D</button>
+    </div>
+    <figcaption class="photo3d-caption">Generated with <a href="https://github.com/apple-aiml-research/ml-sharp">Apple ML-SHARP</a>.</figcaption>
+  </figure>
+  <div class="photo3d-controls">
+    <button id="photo3d-reset" type="button" disabled>Reset view</button>
+    <a id="photo3d-original" href="{{ '/assets/images/Disneyland/DSC03262-under-4mb.jpg' | relative_url }}">Original photo</a>
+  </div>
+  <p id="photo3d-status" role="status" aria-live="polite" aria-atomic="true"></p>
+</section>
+<script type="module" src="{{ '/assets/js/disneyland-3d.js' | relative_url }}?v=3"></script>

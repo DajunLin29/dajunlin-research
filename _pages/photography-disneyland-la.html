@@ -7,6 +7,9 @@ title: "Disneyland LA — Photography"
 <style>
   .album-back { display: inline-block; margin-bottom: 16px; font-size: 13px; }
   .album-date { display: block; margin-top: 8px; color: #60717a; font-size: 14px; }
+  .album-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+  .album-meta .album-date { margin-top: 0; }
+  .album-3d-link { font-size: 13px; }
   .disneyland-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 20px; }
   .disneyland-gallery figure { margin: 0; }
   .disneyland-gallery a { display: block; }
@@ -19,7 +22,7 @@ title: "Disneyland LA — Photography"
 <div class="page-title">
   <a class="album-back" href="{{ '/photography/' | relative_url }}">← Photography</a>
   <h1>Disneyland LA</h1>
-  <time class="album-date" datetime="2026-02">Feb 2026</time>
+  <div class="album-meta"><time class="album-date" datetime="2026-02">Feb 2026</time><a class="album-3d-link" href="{{ '/photography/disneyland-la/3d/' | relative_url }}">Cover photo in 3D</a><a class="album-3d-link" href="{{ '/photography/disneyland-la/3d/photo-2/' | relative_url }}">Photo 2 in 3D</a></div>
 </div>
 <section class="content-section disneyland-gallery" aria-label="Disneyland LA photographs, February 2026">
   <figure><a href="{{ '/assets/images/Disneyland/DSC03247-under-4mb.jpg' | relative_url }}" aria-label="Open full-size Disneyland LA photograph 1"><img src="{{ '/assets/images/Disneyland/DSC03247-under-4mb.jpg' | relative_url }}" alt="A red-shirted driver on a Disneyland streetcar on a sunny day" width="7008" height="4672" fetchpriority="high"></a></figure>

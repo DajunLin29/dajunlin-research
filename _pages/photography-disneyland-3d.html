@@ -1,0 +1,36 @@
+---
+layout: research-home
+permalink: /photography/disneyland-la/3d/
+title: "Disneyland LA — 3D Cover Photo"
+---
+
+<style>
+  .photo3d-back { display: inline-block; margin-bottom: 16px; font-size: 13px; }
+  .photo3d-other { display: inline-block; margin-left: 16px; margin-bottom: 16px; font-size: 13px; }
+  .photo3d-date { display: block; margin-top: 8px; color: #60717a; font-size: 14px; }
+  @media (hover: hover) and (pointer: fine) { #photo3d-viewer[data-follow-mouse] #photo3d-canvas-host canvas { cursor: default; } }
+</style>
+<link rel="stylesheet" href="{{ '/assets/css/disneyland-3d.css' | relative_url }}">
+
+<div class="page-title">
+  <a class="photo3d-back" href="{{ '/photography/disneyland-la/' | relative_url }}">← Disneyland LA</a>
+  <a class="photo3d-other" href="{{ '/photography/disneyland-la/3d/photo-2/' | relative_url }}">Photo 2 in 3D</a>
+  <h1>Disneyland LA in 3D</h1>
+  <span class="photo3d-date">Cover photo · <time datetime="2026-02">Feb 2026</time></span>
+</div>
+<section id="photo3d-viewer" class="content-section" aria-label="Disneyland LA 3D cover photograph" data-auto-open data-follow-mouse data-scene-url="{{ '/assets/3d/disneyland/scene.spz' | relative_url }}" data-camera-url="{{ '/assets/3d/disneyland/camera.json' | relative_url }}">
+  <figure class="photo3d-figure">
+    <div id="photo3d-stage">
+      <img id="photo3d-poster" src="{{ '/assets/images/Disneyland/DSC03247-under-4mb.jpg' | relative_url }}" alt="A red-shirted driver on a Disneyland streetcar on a sunny day" width="7008" height="4672" fetchpriority="high">
+      <div id="photo3d-canvas-host"></div>
+      <button id="photo3d-load" type="button" aria-controls="photo3d-canvas-host">View in 3D</button>
+    </div>
+    <figcaption class="photo3d-caption">Generated with <a href="https://github.com/apple-aiml-research/ml-sharp">Apple ML-SHARP</a>.</figcaption>
+  </figure>
+  <div class="photo3d-controls">
+    <button id="photo3d-reset" type="button" disabled>Reset view</button>
+    <a id="photo3d-original" href="{{ '/assets/images/Disneyland/DSC03247-under-4mb.jpg' | relative_url }}">Original photo</a>
+  </div>
+  <p id="photo3d-status" role="status" aria-live="polite" aria-atomic="true"></p>
+</section>
+<script type="module" src="{{ '/assets/js/disneyland-3d.js' | relative_url }}?v=3"></script>
