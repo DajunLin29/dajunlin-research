@@ -1,4 +1,4 @@
-/*! Disneyland 3D photo. Third-party licenses: ./disneyland-3d-LICENSES.txt */
+/*! Interactive 3D photo viewer. Third-party licenses: ./disneyland-3d-LICENSES.txt */
 
 // src/viewer.js
 var root = document.getElementById("photo3d-viewer");
@@ -104,7 +104,11 @@ function setupViewer(root2) {
           loadButton.hidden = true;
           resetButton.disabled = false;
           status.textContent = viewHint;
-          if (focusOnReady) host.querySelector("canvas")?.focus({ preventScroll: true });
+          const canvas = host.querySelector("canvas");
+          if (canvas && root2.dataset.viewLabel) {
+            canvas.setAttribute("aria-label", `${root2.dataset.viewLabel}. ${viewHint} Press Home to reset.`);
+          }
+          if (focusOnReady) canvas?.focus({ preventScroll: true });
         },
         onError: (error) => fail(error, thisAttempt)
       });
@@ -117,6 +121,13 @@ function setupViewer(root2) {
     } catch (error) {
       if (thisAttempt === attempt) fail(error, thisAttempt);
     }
+  }
+  if (root2.hasAttribute("data-open-on-hover")) {
+    stage.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse" || autoOpened || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      autoOpened = true;
+      void openPhoto();
+    });
   }
   loadButton.addEventListener("click", () => void openPhoto(true));
   if (!observer) updateVisibility();
