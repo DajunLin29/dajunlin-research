@@ -9,7 +9,8 @@ redirect_from:
 ---
 
 <style>
-  .homepage-portrait-3d { width: 200px; }
+  .intro { grid-template-columns: minmax(0, 1fr) auto; }
+  .homepage-portrait-3d { width: 224px; }
   .homepage-portrait-3d #photo3d-stage { position: relative; aspect-ratio: 549 / 625; overflow: hidden; border-radius: 4px; }
   .homepage-portrait-3d #photo3d-poster { width: 100%; height: 100%; object-fit: contain; }
   .homepage-portrait-3d #photo3d-canvas-host { position: absolute; inset: 0; display: grid; place-items: center; }
@@ -24,7 +25,10 @@ redirect_from:
   .homepage-portrait-3d button { min-height: 38px; padding: 4px 0; border: 0; background: transparent; color: #17648a; font-size: 13px; cursor: pointer; }
   .homepage-portrait-3d button:disabled { cursor: wait; }
   .homepage-portrait-3d #photo3d-reset:disabled { display: none; }
-  @media (max-width: 700px) { .homepage-portrait-3d { width: 112px; } }
+  @media (max-width: 700px) {
+    .intro { grid-template-columns: minmax(0, 1fr); }
+    .homepage-portrait-3d { width: 128px; }
+  }
 </style>
 
 <section class="intro" aria-labelledby="name"><div><p class="eyebrow">COMPUTATIONAL OPTICS · AI · NANOFABRICATION</p><h1 id="name">Dajun Lin</h1><p class="position"><strong>Ph.D. Candidate in Electrical and Computer Engineering</strong><br>University of Utah · Rajesh Menon Group</p><p>I develop optical systems for volumetric fabrication and computational imaging. My work combines differentiable modeling and inverse design with nanofabrication and experimental validation.</p><p>My research focuses on single-shot volumetric holographic lithography and volumetric additive manufacturing (VAM), wide-field-of-view achromatic hybrid optics, and computational photography with neural image reconstruction.</p><nav class="contact-links" aria-label="Contact and profiles"><a class="" href="mailto:u1421202@utah.edu">Email</a><a class="" href="https://scholar.google.com/citations?user=F-CWJaAAAAAJ&amp;hl=en">Google Scholar</a><a class="" href="https://www.linkedin.com/in/dajun-lin-889499224/">LinkedIn</a><a class="" href="https://github.com/DajunLin29">GitHub</a><a class="" href="{{ '/wechat/' | relative_url }}">WeChat</a><a class="" href="{{ '/files/CV_Dajun_26Fall.pdf' | relative_url }}">CV (PDF) ↗</a></nav></div><figure class="portrait-wrap homepage-portrait-3d" id="photo3d-viewer" aria-label="Portrait of Dajun Lin" data-follow-mouse data-open-on-hover data-view-label="Interactive 3D portrait of Dajun Lin" data-scene-url="{{ '/assets/3d/portrait-optics-lab.spz' | relative_url }}" data-camera-url="{{ '/assets/3d/portrait-optics-lab-camera.json' | relative_url }}">
