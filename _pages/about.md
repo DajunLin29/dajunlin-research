@@ -17,6 +17,7 @@ redirect_from:
   .homepage-portrait-3d canvas { display: block; max-width: 100%; max-height: 100%; touch-action: pan-y; }
   .homepage-portrait-3d canvas:focus-visible { outline: 2px solid #17648a; outline-offset: -3px; }
   .homepage-portrait-3d figcaption { margin-top: 4px; }
+  .homepage-portrait-3d .portrait-3d-credit { display: block; color: #60717a; font-size: 12px; line-height: 1.4; }
   .homepage-portrait-3d button { min-height: 38px; padding: 4px 0; border: 0; background: transparent; color: #17648a; font-size: 13px; cursor: pointer; }
   .homepage-portrait-3d button:disabled { cursor: wait; }
   .homepage-portrait-3d #photo3d-reset:disabled { display: none; }
@@ -31,6 +32,7 @@ redirect_from:
   <figcaption>
     <button id="photo3d-load" type="button" aria-controls="photo3d-canvas-host">View in 3D</button>
     <button id="photo3d-reset" type="button" disabled>Reset view</button>
+    <span class="portrait-3d-credit">Generated with <a href="https://github.com/apple-aiml-research/ml-sharp">Apple ML-SHARP</a>.</span>
     <span class="sr-only" id="photo3d-status" role="status" aria-live="polite" aria-atomic="true"></span>
   </figcaption>
 </figure></section>
