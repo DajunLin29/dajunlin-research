@@ -129,6 +129,32 @@ function setupViewer(root2) {
       void openPhoto();
     });
   }
+  const background = document.getElementById("photo3d-background");
+  if (background) {
+    const baseLabel = root2.dataset.viewLabel || "Interactive 3D portrait";
+    const displayBackground = () => {
+      const option = background.selectedOptions[0];
+      if (!option?.dataset.poster || !option.dataset.sceneUrl || !option.dataset.cameraUrl) return false;
+      const name = option.textContent.trim();
+      root2.dataset.sceneUrl = option.dataset.sceneUrl;
+      root2.dataset.cameraUrl = option.dataset.cameraUrl;
+      root2.dataset.viewLabel = `${baseLabel} · ${name}`;
+      poster.src = option.dataset.poster;
+      poster.alt = `Dajun Lin · ${name}`;
+      return true;
+    };
+    displayBackground();
+    background.disabled = false;
+    background.addEventListener("change", () => {
+      if (!displayBackground()) return;
+      attempt += 1;
+      cleanup();
+      autoOpened = true;
+      loading = false;
+      loadButton.hidden = false;
+      void openPhoto();
+    });
+  }
   loadButton.addEventListener("click", () => void openPhoto(true));
   if (!observer) updateVisibility();
   resetButton.addEventListener("click", () => {
